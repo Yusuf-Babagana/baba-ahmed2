@@ -1,11 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { DivideIcon as LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react'; // ✅ type import
 
 interface StatsCardProps {
   title: string;
   value: string | number;
   description?: string;
-  icon: LucideIcon;
+  icon: LucideIcon; // ✅ correctly typed
   trend?: {
     value: string;
     isPositive: boolean;
@@ -26,7 +26,11 @@ export function StatsCard({ title, value, description, icon: Icon, trend }: Stat
         )}
         {trend && (
           <div className="flex items-center mt-2">
-            <span className={`text-xs font-medium ${trend.isPositive ? 'text-green-600' : 'text-red-600'}`}>
+            <span
+              className={`text-xs font-medium ${
+                trend.isPositive ? 'text-green-600' : 'text-red-600'
+              }`}
+            >
               {trend.value}
             </span>
           </div>
